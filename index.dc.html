@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<script src="./image-slot.js"></script>
+<style>
+  body{margin:0;}
+  a{color:#B9552C;}
+  a:hover{color:#9A431F;}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes heroDrift{0%{transform:scale(1) translate(0,0);}100%{transform:scale(1.1) translate(-1.5%,-1%);}}
+</style>
+</helmet>
+<div style="background:#F4EFE4;">
+<dc-import name="NavHeader" current="home" hint-size="100%,88"></dc-import>
+
+<div style="position:relative;height:640px;overflow:hidden;">
+  <image-slot id="hero-photo" shape="rect" src="uploads/22222.png" placeholder="Field team or Iraqi landscape photo" style="position:absolute;inset:0;width:100%;height:100%;animation:heroDrift 22s ease-in-out infinite alternate;"></image-slot>
+  <div style="position:absolute;inset:0;background:linear-gradient(180deg, rgba(18,24,18,.35), rgba(14,18,14,.82));pointer-events:none;"></div>
+  <div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;height:100%;display:flex;flex-direction:column;justify-content:center;padding:0 48px;box-sizing:border-box;">
+    <span style="font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:#D9C9A0;margin-bottom:18px;animation:fadeUp .7s ease both;">Est. 2023 — Erbil, Iraq</span>
+    <h1 style="font-family:'Newsreader',serif;font-size:54px;line-height:1.1;color:#FFFDF8;max-width:760px;margin:0 0 22px;font-weight:600;animation:fadeUp .7s ease .1s both;">Restoring the land. <em style="color:#E8B884;">Protecting the people</em> who live on it.</h1>
+    <p style="font-family:'Public Sans',sans-serif;font-size:18px;line-height:1.65;color:#E4DECB;max-width:620px;margin:0 0 34px;animation:fadeUp .7s ease .2s both;">HALY Org. clears landmines and explosive remnants of war, rehabilitates contaminated land, and leads environmental protection across Iraq — to international mine action standards, with zero incidents as our benchmark.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .7s ease .3s both;">
+      <a href="contact.dc.html" style="text-decoration:none;background:#B9552C;color:#FFFDF8;font-family:'Public Sans',sans-serif;font-weight:600;font-size:15px;padding:14px 28px;border-radius:999px;">Partner With Us</a>
+      <a href="programs.dc.html" style="text-decoration:none;background:transparent;border:1px solid rgba(255,253,248,.5);color:#FFFDF8;font-family:'Public Sans',sans-serif;font-weight:600;font-size:15px;padding:14px 28px;border-radius:999px;">Explore Our Programs</a>
+    </div>
+  </div>
+</div>
+
+<section style="padding:88px 48px 72px;">
+  <div style="max-width:820px;margin:0 auto;text-align:center;">
+    <div style="width:44px;height:2px;background:#B9552C;margin:0 auto 28px;"></div>
+    <p style="font-family:'Newsreader',serif;font-size:26px;line-height:1.55;color:#2A2822;font-weight:400;margin:0;">Established in 2023, HALY is a non-governmental organization dedicated to protecting the environment and clearing the remnants of conflict — because protecting communities from environmental hazards, and protecting nature from human activity, are two sides of the same responsibility.</p>
+  </div>
+</section>
+
+<section style="padding:0 48px 96px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:40px;">
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:44px;box-sizing:border-box;">
+      <span style="font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B9552C;font-weight:600;">01 — Mine Action</span>
+      <h3 style="font-family:'Newsreader',serif;font-size:29px;color:#1E3A2E;margin:14px 0 16px;font-weight:600;">Clearing land of mines, ERW &amp; UXO</h3>
+      <p style="font-family:'Public Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#5B5A52;margin:0 0 22px;">We specialize in the removal of landmines, clearance of explosive remnants of war, and the disposal of unexploded ordnance and improvised explosive devices — compliant with International and National Mine Action Standards (IMAS/NMAS).</p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:26px;font-family:'Public Sans',sans-serif;font-size:14px;color:#211F1A;">
+        <span>— Manual &amp; mechanical mine clearance</span>
+        <span>— Battle area clearance &amp; EOD/IEDD</span>
+        <span>— Deep survey, seismic &amp; underwater clearance</span>
+      </div>
+      <a href="programs.dc.html" style="text-decoration:none;color:#1E3A2E;font-weight:600;font-size:14px;font-family:'Public Sans',sans-serif;">View all capabilities →</a>
+    </div>
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:44px;box-sizing:border-box;">
+      <span style="font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#3F6B4C;font-weight:600;">02 — Environmental Protection</span>
+      <h3 style="font-family:'Newsreader',serif;font-size:29px;color:#1E3A2E;margin:14px 0 16px;font-weight:600;">Restoring ecology, building resilience</h3>
+      <p style="font-family:'Public Sans',sans-serif;font-size:15.5px;line-height:1.7;color:#5B5A52;margin:0 0 22px;">Beyond clearance, we work to combat pollution, protect green cover, and promote sustainable development — treating environmental protection as a shared responsibility across government, organizations, and citizens.</p>
+      <div style="display:flex;flex-direction:column;gap:9px;margin-bottom:26px;font-family:'Public Sans',sans-serif;font-size:14px;color:#211F1A;">
+        <span>— Land rehabilitation &amp; reforestation</span>
+        <span>— Climate action &amp; sustainable development</span>
+        <span>— Victim assistance &amp; community education</span>
+      </div>
+      <a href="about.dc.html" style="text-decoration:none;color:#1E3A2E;font-weight:600;font-size:14px;font-family:'Public Sans',sans-serif;">See our mission &amp; goals →</a>
+    </div>
+  </div>
+</section>
+
+<section style="background:#132821;">
+  <div style="max-width:1200px;margin:0 auto;height:640px;">
+    <iframe src="./iraq-environment-map.html" title="Iraq's changing environment" style="width:100%;height:100%;border:none;display:block;"></iframe>
+  </div>
+</section>
+
+<section style="padding:96px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:44px;flex-wrap:wrap;gap:16px;">
+      <div>
+        <span style="font-family:'Public Sans',sans-serif;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#B9552C;font-weight:600;">What We Deliver</span>
+        <h2 style="font-family:'Newsreader',serif;font-size:31px;color:#1E3A2E;margin:12px 0 0;font-weight:600;">Ten specialized capabilities, one safety standard.</h2>
+      </div>
+      <a href="programs.dc.html" style="text-decoration:none;color:#B9552C;font-weight:600;font-size:14px;font-family:'Public Sans',sans-serif;">Full program details →</a>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;">
+      <sc-for list="{{capabilities}}" as="cap" hint-placeholder-count="10">
+        <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:20px 18px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;font-weight:500;">{{cap}}</div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EAE1CC;padding:64px 48px;">
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;">
+    <div style="padding:0 32px 0 0;border-right:1px solid #D9CEB8;">
+      <div style="font-family:'Newsreader',serif;font-size:20px;color:#1E3A2E;font-weight:600;margin-bottom:8px;">DMA Accredited</div>
+      <p style="font-family:'Public Sans',sans-serif;font-size:13.5px;color:#5B5A52;line-height:1.6;margin:0;">Accredited by the Directorate of Mine Action in Baghdad to conduct mine action activities.</p>
+    </div>
+    <div style="padding:0 32px;border-right:1px solid #D9CEB8;">
+      <div style="font-family:'Newsreader',serif;font-size:20px;color:#1E3A2E;font-weight:600;margin-bottom:8px;">IMAS / NMAS Compliant</div>
+      <p style="font-family:'Public Sans',sans-serif;font-size:13.5px;color:#5B5A52;line-height:1.6;margin:0;">All operations comply with International and National Mine Action Standards.</p>
+    </div>
+    <div style="padding:0 0 0 32px;">
+      <div style="font-family:'Newsreader',serif;font-size:20px;color:#1E3A2E;font-weight:600;margin-bottom:8px;">Zero Incidents, Zero Accidents</div>
+      <p style="font-family:'Public Sans',sans-serif;font-size:13.5px;color:#5B5A52;line-height:1.6;margin:0;">Our primary objective on every project, every field day.</p>
+    </div>
+  </div>
+</section>
+
+<section style="background:#1E3A2E;padding:80px 48px;text-align:center;">
+  <h2 style="font-family:'Newsreader',serif;font-size:34px;color:#FFFDF8;margin:0 0 16px;font-weight:600;">Support work that protects both land and life.</h2>
+  <p style="font-family:'Public Sans',sans-serif;font-size:16px;color:#C9C2AC;max-width:560px;margin:0 auto 32px;">Whether you're a donor, an institutional partner, or considering a role in the field — we'd like to hear from you.</p>
+  <a href="contact.dc.html" style="text-decoration:none;background:#B9552C;color:#FFFDF8;font-weight:600;font-size:15px;padding:15px 34px;border-radius:999px;font-family:'Public Sans',sans-serif;">Get in Touch</a>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      capabilities: [
+        'Land Rehabilitation & Reforestation', 'Manual Mine Clearance Operations', 'Battle Area Clearance',
+        'Deep Survey & Clearance Operations', 'Non-Technical & Technical Surveys', 'Seismic Surveys',
+        'Mechanical Mine Clearance', 'EOD & IEDD', 'Inshore, Offshore & Underwater Clearance', 'Hazardous Waste Management',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

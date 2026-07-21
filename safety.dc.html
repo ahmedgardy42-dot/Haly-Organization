@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+  body{margin:0;}
+  a{color:#B9552C;}
+  a:hover{color:#9A431F;}
+</style>
+</helmet>
+<div style="background:#F4EFE4;">
+<dc-import name="NavHeader" current="safety" hint-size="100%,88"></dc-import>
+
+<div style="background:#1E3A2E;padding:96px 48px 64px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span style="font-family:'Public Sans',sans-serif;color:#E8B884;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">Safety &amp; Standards</span>
+    <h1 style="font-family:'Newsreader',serif;font-size:42px;color:#FFFDF8;margin:16px 0 0;font-weight:600;max-width:720px;line-height:1.2;">Zero incidents, zero accidents — by design, not chance.</h1>
+  </div>
+</div>
+
+<section style="padding:72px 48px 40px;">
+  <div style="max-width:820px;margin:0 auto;">
+    <p style="font-family:'Public Sans',sans-serif;font-size:16px;line-height:1.75;color:#3A3830;margin:0;">Our standard operating procedures consist of safety measures accredited by our international mine action partners, according to IMAS standards. HALY Org. adheres to strict health and safety standards to protect both its staff and the communities we serve — ensuring all personnel are fully competent to perform their designated tasks safely, with access to adequate health and welfare facilities. We continuously conduct standards training and technical re-training through seminars and sessions to maintain our high standards, with ongoing monitoring and continuous improvement in health and safety performance.</p>
+  </div>
+</section>
+
+<section style="padding:40px 48px 88px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:28px;color:#1E3A2E;font-weight:600;margin:0 0 32px;">Operating Principles</h2>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;">
+      <sc-for list="{{principles}}" as="pr" hint-placeholder-count="6">
+        <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:26px 22px;">
+          <span style="font-family:'Newsreader',serif;font-size:22px;color:#B9552C;font-weight:600;">{{pr.n}}</span>
+          <p style="font-family:'Public Sans',sans-serif;font-size:14px;color:#3A3830;line-height:1.6;margin:10px 0 0;">{{pr.text}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EAE1CC;padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 24px;">Detection &amp; Field Equipment</h2>
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;overflow:hidden;margin-bottom:56px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr;background:#1E3A2E;">
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">Equipment</div>
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">Quantity</div>
+      </div>
+      <sc-for list="{{equipment}}" as="e" hint-placeholder-count="10">
+        <div style="display:grid;grid-template-columns:2fr 1fr;border-top:1px solid #D9CEB8;">
+          <div style="padding:13px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{e.name}}</div>
+          <div style="padding:13px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{e.qty}}</div>
+        </div>
+      </sc-for>
+    </div>
+
+    <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 24px;">Vehicle &amp; Machinery Fleet</h2>
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;overflow:hidden;margin-bottom:24px;">
+      <div style="display:grid;grid-template-columns:2fr 1fr;background:#1E3A2E;">
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">Vehicle / Machinery</div>
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">Quantity</div>
+      </div>
+      <sc-for list="{{vehicles}}" as="v" hint-placeholder-count="4">
+        <div style="display:grid;grid-template-columns:2fr 1fr;border-top:1px solid #D9CEB8;">
+          <div style="padding:13px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{v.name}}</div>
+          <div style="padding:13px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{v.qty}}</div>
+        </div>
+      </sc-for>
+    </div>
+    <p style="font-family:'Public Sans',sans-serif;font-size:14px;color:#5B5A52;line-height:1.7;max-width:760px;margin:0;">HALY Org. provides all vehicles and armored machinery for its projects, fully certified and sourced from local vendors, allocated for the duration of each project. In-Vehicle Monitoring Systems (IVMS) are fitted across our operational fleet, accessible through a web-based application.</p>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const principleTexts = [
+      'Personal safety for employees.',
+      'Precise execution of works.',
+      'High-quality information management and documentation.',
+      'Strict adherence to international standards.',
+      'Accurate, competent survey & clearance IM technology (IMMAP).',
+      'High level of medical support.',
+    ];
+    return {
+      principles: principleTexts.map((text, i) => ({ n: String(i + 1).padStart(2, '0'), text })),
+      equipment: [
+        { name: 'Detector F3', qty: 4 }, { name: 'Detector Schonstedt', qty: 4 }, { name: 'Detector CEIA', qty: 1 },
+        { name: 'Radio VHF Motorola', qty: 7 }, { name: 'GPS Garmin', qty: 2 }, { name: 'Digital Camera', qty: 2 },
+        { name: 'Compass', qty: 1 }, { name: 'PPE', qty: 16 }, { name: 'Visor', qty: 12 },
+      ],
+      vehicles: [
+        { name: 'Vehicle — Pickup', qty: 3 }, { name: 'Vehicle — Ambulance', qty: 1 },
+        { name: 'Vehicle — Minibus', qty: 2 }, { name: 'Mechanical Armored Assets', qty: '—' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Iraq's Changing Environment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<script src="https://unpkg.com/d3@7.9.0/dist/d3.min.js" integrity="sha384-CjloA8y00+1SDAUkjs099PVfnY2KmDC2BZnws9kh8D/lX1s46w6EPhpXdqMfjK6i" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/topojson-client@3.1.0/dist/topojson-client.min.js" integrity="sha384-Ukv1p/xTma6P4/2bY5KzWBw+ydSpXmhCMtyciIQVDJ1RmOxtCYNMF1uXT9T63H67" crossorigin="anonymous"></script>
+<style>
+  html,body{margin:0;height:100%;background:#132821;overflow:hidden;font-family:'Public Sans',sans-serif;}
+  .stage{position:relative;width:100%;height:100%;}
+  svg#map{position:absolute;top:50%;left:54%;transform:translate(-50%,-50%);height:92%;overflow:visible;}
+  .vignette{position:absolute;inset:0;background:radial-gradient(120% 100% at 30% 50%, rgba(19,40,33,0) 40%, rgba(11,22,18,.55) 100%);pointer-events:none;}
+  .captions{position:absolute;left:6%;bottom:7%;width:34%;max-width:360px;}
+  .cap{position:absolute;bottom:0;left:0;right:0;opacity:0;font-family:'Newsreader',serif;font-weight:500;font-size:clamp(13px,1.35vw,17px);line-height:1.5;color:#F5F0E1;text-shadow:0 2px 14px rgba(0,0,0,.4);}
+  .eyebrow{position:absolute;left:6%;top:7%;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#E8B884;font-weight:600;}
+  .stat{position:absolute;right:6%;top:7%;text-align:right;opacity:0;max-width:230px;}
+  .stat .num{font-family:'Newsreader',serif;font-size:clamp(22px,2.6vw,32px);color:#F5F0E1;font-weight:600;line-height:1;}
+  .stat .lbl{font-size:10.5px;color:#C9C2AC;max-width:220px;margin-top:6px;line-height:1.5;}
+  .replay{position:absolute;right:5%;bottom:8%;opacity:0;pointer-events:none;background:transparent;border:1px solid rgba(245,240,225,.45);color:#F5F0E1;font-family:'Public Sans',sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:9px 18px;border-radius:999px;cursor:pointer;transition:background .2s;}
+  .replay:hover{background:rgba(245,240,225,.12);}
+</style>
+</head>
+<body>
+<div class="stage">
+  <span class="eyebrow">Why This Work Matters</span>
+  <svg id="map" viewBox="0 0 800 800" preserveAspectRatio="xMidYMid meet">
+    <defs><clipPath id="iraqClip"><path id="clipPath"></path></clipPath></defs>
+    <path id="fillPath" fill="#3F6B4C" opacity="0"></path>
+    <g clip-path="url(#iraqClip)" id="overlayGroup">
+      <circle id="crack1" r="0" fill="#B9552C"></circle>
+      <circle id="crack2" r="0" fill="#A8481F"></circle>
+      <circle id="crack3" r="0" fill="#8C5A2E"></circle>
+      <g id="displaced"></g>
+      <g id="regrowth"></g>
+    </g>
+    <path id="strokePath" fill="none" stroke="#F5F0E1" stroke-width="1.6" stroke-opacity="0.85"></path>
+  </svg>
+  <div class="vignette"></div>
+  <div class="captions">
+    <div class="cap" id="cap0">Iraq — often called the cradle of civilization.</div>
+    <div class="cap" id="cap1">Today, rising heat and drought are drying the land out.</div>
+    <div class="cap" id="cap2">Nearly 39% of Iraq's land is at risk of turning to desert.</div>
+    <div class="cap" id="cap3">Between 2016–2023, environmental collapse displaced 55,290 people.</div>
+    <div class="cap" id="cap4">HALY works where the damage is worst — clearing the danger, and giving the land a chance to recover.</div>
+  </div>
+  <div class="stat" id="stat">
+    <div class="num" id="statNum">0</div>
+    <div class="lbl" id="statLbl"></div>
+  </div>
+  <button class="replay" id="replay">Replay ↻</button>
+</div>
+<script>
+const SCENES = [
+  { cap: 'cap0', from: 0.3, to: 3.2 },
+  { cap: 'cap1', from: 3.4, to: 6.8 },
+  { cap: 'cap2', from: 7.0, to: 9.6 },
+  { cap: 'cap3', from: 9.8, to: 12.6 },
+  { cap: 'cap4', from: 12.8, to: 17.0 },
+];
+const TOTAL = 17.6;
+
+function smoothstep(a, b, x) { if (x <= a) return 0; if (x >= b) return 1; const u = (x - a) / (b - a); return u * u * (3 - 2 * u); }
+function lerp(a, b, u) { return a + (b - a) * u; }
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+function easeOutBack(x) { const c1 = 1.70158, c3 = c1 + 1; const t = clamp01(x); return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+
+let bbox = { x: 0, y: 0, width: 800, height: 800 };
+let dots = [], blooms = [];
+
+function seedRandom(seed) {
+  let s = seed;
+  return () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+}
+
+async function init() {
+  const topology = await (await fetch('https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json')).json();
+  const countries = topojson.feature(topology, topology.objects.countries);
+  const iraq = countries.features.find(f => f.id === '368' || (f.properties && f.properties.name === 'Iraq'));
+  const projection = d3.geoMercator().fitExtent([[60, 60], [740, 740]], iraq);
+  const path = d3.geoPath(projection);
+  const d = path(iraq);
+  document.getElementById('fillPath').setAttribute('d', d);
+  document.getElementById('clipPath').setAttribute('d', d);
+  document.getElementById('strokePath').setAttribute('d', d);
+
+  const node = document.getElementById('fillPath');
+  bbox = node.getBBox();
+  const rand = seedRandom(42);
+
+  const strokeNode = document.getElementById('strokePath');
+  const len = strokeNode.getTotalLength();
+  strokeNode.style.strokeDasharray = len;
+  strokeNode.style.strokeDashoffset = len;
+  window.__pathLen = len;
+
+  // crack epicenters: south-central bias
+  const cracks = [
+    { el: document.getElementById('crack1'), cx: bbox.x + bbox.width * 0.52, cy: bbox.y + bbox.height * 0.62, r1: bbox.width * 0.22, r2: bbox.width * 0.34, s1: 3.3, e1: 7.0, s2: 7.0, e2: 9.6 },
+    { el: document.getElementById('crack2'), cx: bbox.x + bbox.width * 0.68, cy: bbox.y + bbox.height * 0.72, r1: bbox.width * 0.16, r2: bbox.width * 0.26, s1: 3.6, e1: 7.2, s2: 7.2, e2: 9.6 },
+    { el: document.getElementById('crack3'), cx: bbox.x + bbox.width * 0.4, cy: bbox.y + bbox.height * 0.48, r1: 0, r2: bbox.width * 0.2, s1: 7.0, e1: 7.0, s2: 7.0, e2: 9.6 },
+  ];
+  window.__cracks = cracks;
+
+  const source = { x: bbox.x + bbox.width * 0.58, y: bbox.y + bbox.height * 0.68 };
+  const dotsG = document.getElementById('displaced');
+  dots = [];
+  for (let i = 0; i < 12; i++) {
+    const angle = rand() * Math.PI * 2;
+    const dist = bbox.width * (0.28 + rand() * 0.22);
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('r', Math.max(2.2, bbox.width * 0.007));
+    el.setAttribute('fill', '#F5F0E1');
+    el.setAttribute('opacity', '0');
+    dotsG.appendChild(el);
+    dots.push({ el, sx: source.x, sy: source.y, tx: source.x + Math.cos(angle) * dist, ty: source.y + Math.sin(angle) * dist, start: 9.8 + i * 0.18 });
+  }
+
+  const bloomG = document.getElementById('regrowth');
+  blooms = [];
+  const bloomPts = [
+    { x: bbox.x + bbox.width * 0.3, y: bbox.y + bbox.height * 0.35 },
+    { x: bbox.x + bbox.width * 0.55, y: bbox.y + bbox.height * 0.58 },
+    { x: bbox.x + bbox.width * 0.7, y: bbox.y + bbox.height * 0.4 },
+    { x: bbox.x + bbox.width * 0.45, y: bbox.y + bbox.height * 0.72 },
+    { x: bbox.x + bbox.width * 0.6, y: bbox.y + bbox.height * 0.25 },
+  ];
+  bloomPts.forEach((p, i) => {
+    const el = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    el.setAttribute('cx', p.x); el.setAttribute('cy', p.y); el.setAttribute('r', 0);
+    el.setAttribute('fill', '#8FBB7A');
+    bloomG.appendChild(el);
+    blooms.push({ el, target: bbox.width * 0.022, start: 12.8 + i * 0.35 });
+  });
+
+  document.getElementById('fillPath').style.transition = 'opacity 1s';
+  requestAnimationFrame(() => { document.getElementById('fillPath').style.opacity = 1; });
+
+  play();
+}
+
+const STATS = [
+  { key: 'cap1', target: 2, decimals: 1, prefix: '+', suffix: '°C', label: 'Average temperature rise since the 1960s' },
+  { key: 'cap2', target: 39, decimals: 0, prefix: '', suffix: '%', label: "Of Iraq's land at risk of desertification" },
+  { key: 'cap3', target: 55290, decimals: 0, prefix: '', suffix: '', label: 'People displaced by environmental collapse, 2016–2023' },
+];
+
+let rafId = null, startTime = null;
+
+function render(t) {
+  const cracks = window.__cracks || [];
+  const len = window.__pathLen || 0;
+  const strokeNode = document.getElementById('strokePath');
+  if (strokeNode && len) strokeNode.style.strokeDashoffset = len * (1 - smoothstep(0, 1.6, t));
+
+  SCENES.forEach(sc => {
+    const el = document.getElementById(sc.cap);
+    if (!el) return;
+    const op = smoothstep(sc.from, sc.from + 0.5, t) - smoothstep(sc.to - 0.5, sc.to, t);
+    el.style.opacity = Math.max(0, op);
+  });
+
+  cracks.forEach(c => {
+    const r = lerp(c.r1 !== undefined ? 0 : 0, c.r1, smoothstep(c.s1, c.e1, t)) + lerp(0, (c.r2 - c.r1), smoothstep(c.s2, c.e2, t));
+    c.el.setAttribute('cx', c.cx); c.el.setAttribute('cy', c.cy); c.el.setAttribute('r', Math.max(0, r));
+  });
+  const overlayOpacity = t < 12.8 ? 0.85 : lerp(0.85, 0.55, smoothstep(12.8, 15, t));
+  document.getElementById('overlayGroup').style.opacity = overlayOpacity;
+
+  dots.forEach(d => {
+    const prog = smoothstep(d.start, d.start + 1.6, t);
+    const fadeOut = smoothstep(d.start + 0.9, d.start + 1.6, t);
+    d.el.setAttribute('cx', lerp(d.sx, d.tx, prog));
+    d.el.setAttribute('cy', lerp(d.sy, d.ty, prog));
+    d.el.setAttribute('opacity', prog > 0 ? (1 - fadeOut) : 0);
+  });
+
+  blooms.forEach(b => {
+    const prog = (t - b.start) / 1.4;
+    const r = prog <= 0 ? 0 : b.target * easeOutBack(prog);
+    b.el.setAttribute('r', Math.max(0, r));
+  });
+
+  const stat = STATS.find(s => t >= document.getElementById(s.key) && false); // unused
+  let active = null;
+  const capToScene = { cap1: SCENES[1], cap2: SCENES[2], cap3: SCENES[3] };
+  STATS.forEach(s => {
+    const sc = capToScene[s.key];
+    const op = smoothstep(sc.from + 0.3, sc.from + 0.7, t) - smoothstep(sc.to - 0.5, sc.to, t);
+    if (op > 0.02) active = { s, op, sc };
+  });
+  const statEl = document.getElementById('stat');
+  if (active) {
+    statEl.style.opacity = active.op;
+    const prog = smoothstep(active.sc.from + 0.3, active.sc.to - 0.6, t);
+    const val = active.s.target * prog;
+    document.getElementById('statNum').textContent = active.s.prefix + val.toFixed(active.s.decimals).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + active.s.suffix;
+    document.getElementById('statLbl').textContent = active.s.label;
+  } else {
+    statEl.style.opacity = 0;
+  }
+
+  const replay = document.getElementById('replay');
+  const rOp = smoothstep(TOTAL - 0.5, TOTAL + 0.3, t);
+  replay.style.opacity = rOp;
+  replay.style.pointerEvents = rOp > 0.5 ? 'auto' : 'none';
+}
+
+function tick(now) {
+  if (startTime === null) startTime = now;
+  const t = (now - startTime) / 1000;
+  render(t);
+  if (t < TOTAL + 1) {
+    rafId = requestAnimationFrame(tick);
+  }
+}
+
+function play() {
+  if (rafId) cancelAnimationFrame(rafId);
+  startTime = null;
+  document.querySelectorAll('.cap').forEach(el => el.style.opacity = 0);
+  dots.forEach(d => d.el.setAttribute('opacity', 0));
+  blooms.forEach(b => b.el.setAttribute('r', 0));
+  rafId = requestAnimationFrame(tick);
+}
+
+document.getElementById('replay').addEventListener('click', play);
+init();
+</script>
+</body>
+</html>

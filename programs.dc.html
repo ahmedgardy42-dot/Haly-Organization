@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+  body{margin:0;}
+  a{color:#B9552C;}
+  a:hover{color:#9A431F;}
+</style>
+</helmet>
+<div style="background:#F4EFE4;">
+<dc-import name="NavHeader" current="programs" hint-size="100%,88"></dc-import>
+
+<div style="background:#1E3A2E;padding:96px 48px 64px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span style="font-family:'Public Sans',sans-serif;color:#E8B884;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">Programs</span>
+    <h1 style="font-family:'Newsreader',serif;font-size:42px;color:#FFFDF8;margin:16px 0 0;font-weight:600;max-width:720px;line-height:1.2;">Mine action and environmental programs, delivered to international standard.</h1>
+  </div>
+</div>
+
+<section style="padding:72px 48px 40px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:28px;color:#1E3A2E;font-weight:600;margin:0 0 14px;">Mine Action Capabilities</h2>
+    <p style="font-family:'Public Sans',sans-serif;font-size:15.5px;color:#5B5A52;max-width:700px;line-height:1.7;margin:0 0 40px;">We specialize in the removal of landmines, clearance of explosive remnants of war (ERW), and the disposal of unexploded ordnance (UXO) and improvised explosive devices (IEDs), all compliant with IMAS/NMAS.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;">
+      <sc-for list="{{capabilities}}" as="cap" hint-placeholder-count="10">
+        <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:26px;">
+          <div style="font-family:'Public Sans',sans-serif;font-weight:600;font-size:15px;color:#1E3A2E;margin-bottom:8px;">{{cap.name}}</div>
+          <div style="font-family:'Public Sans',sans-serif;font-size:13.5px;color:#5B5A52;line-height:1.6;">{{cap.desc}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:56px 48px 88px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 24px;">Field Activity Allocation</h2>
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;overflow:hidden;">
+      <div style="display:grid;grid-template-columns:2fr 1fr;background:#1E3A2E;">
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">Activity</div>
+        <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#E8B884;font-weight:600;">No. of Teams</div>
+      </div>
+      <sc-for list="{{activities}}" as="a" hint-placeholder-count="8">
+        <div style="display:grid;grid-template-columns:2fr 1fr;border-top:1px solid #D9CEB8;">
+          <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{a.name}}</div>
+          <div style="padding:14px 24px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#211F1A;">{{a.teams}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EAE1CC;padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:28px;color:#1E3A2E;font-weight:600;margin:0 0 14px;">Environmental &amp; Community Programs</h2>
+    <p style="font-family:'Public Sans',sans-serif;font-size:15.5px;color:#5B5A52;max-width:720px;line-height:1.7;margin:0 0 36px;">Alongside mine action, HALY runs programs addressing pollution, climate resilience, education, and support for victims of conflict.</p>
+    <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px;">
+      <sc-for list="{{envPrograms}}" as="p" hint-placeholder-count="6">
+        <div style="display:flex;gap:14px;background:#FFFDF8;border:1px solid #D9CEB8;padding:20px 22px;">
+          <span style="font-family:'Newsreader',serif;color:#B9552C;font-size:16px;font-weight:600;">{{p.n}}</span>
+          <span style="font-family:'Public Sans',sans-serif;font-size:14px;color:#3A3830;line-height:1.6;">{{p.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;background:#1E3A2E;padding:48px;display:grid;grid-template-columns:1fr 1.4fr;gap:40px;box-sizing:border-box;">
+    <div>
+      <span style="font-family:'Public Sans',sans-serif;color:#E8B884;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">Victim Assistance</span>
+      <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#FFFDF8;margin:14px 0 0;font-weight:600;">Supporting survivors, beyond clearance.</h2>
+    </div>
+    <p style="font-family:'Public Sans',sans-serif;font-size:15px;color:#C9C2AC;line-height:1.75;margin:0;">We provide medical evacuation and support to survivors of mines, projectiles, and explosives — including material assistance and treatment, locally and internationally — while coordinating with authorities and organizations for ongoing support and victim documentation.</p>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      capabilities: [
+        { name: 'Land Rehabilitation & Reforestation', desc: 'Restoring cleared land to productive, vegetated use.' },
+        { name: 'Manual Mine Clearance Operations', desc: 'Hand deployment of trained teams to detect and remove landmines.' },
+        { name: 'Battle Area Clearance', desc: 'Instrumental and visual clearance of former conflict zones.' },
+        { name: 'Deep Survey & Clearance Operations', desc: 'Locating and clearing deeply buried explosive hazards.' },
+        { name: 'Non-Technical & Technical Surveys', desc: 'Confirming and defining the extent of hazardous areas.' },
+        { name: 'Seismic Surveys', desc: 'Sub-surface detection to guide clearance planning.' },
+        { name: 'Mechanical Mine Clearance & Ground Preparation', desc: 'Machinery-assisted clearance and land preparation.' },
+        { name: 'EOD & IEDD', desc: 'Explosive Ordnance Disposal and IED Disposal by qualified teams.' },
+        { name: 'Inshore, Offshore & Underwater Clearance', desc: 'Clearance operations in coastal and submerged environments.' },
+        { name: 'Hazardous Waste Management', desc: 'Safe handling and disposal of hazardous materials.' },
+      ],
+      activities: [
+        { name: 'Non-Technical Survey (NTS)', teams: 3 },
+        { name: 'Technical Survey (TS)', teams: 2 },
+        { name: 'Manual Clearance', teams: 3 },
+        { name: 'Battle Area Clearance (BAC)', teams: 3 },
+        { name: 'IEDs', teams: 1 },
+        { name: 'EORE', teams: 3 },
+        { name: 'Victim Assistance', teams: '—' },
+        { name: 'Information Management', teams: 1 },
+      ],
+      envPrograms: [
+        { n: '01', text: 'Eco-friendly solutions to combat pollution.' },
+        { n: '02', text: 'Climate action, focused on combating climate change.' },
+        { n: '03', text: 'Sustaining environmental elements such as green vegetation cover.' },
+        { n: '04', text: 'Environmental safety in schools, public spaces, and workplaces.' },
+        { n: '05', text: 'Sustainable development addressing hunger, education, and healthcare.' },
+        { n: '06', text: 'Projects promoting environmental sustainability within Iraq.' },
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>

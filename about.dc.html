@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,500&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+  body{margin:0;}
+  a{color:#B9552C;}
+  a:hover{color:#9A431F;}
+</style>
+</helmet>
+<div style="background:#F4EFE4;">
+<dc-import name="NavHeader" current="about" hint-size="100%,88"></dc-import>
+
+<div style="background:#1E3A2E;padding:96px 48px 64px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <span style="font-family:'Public Sans',sans-serif;color:#E8B884;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;">About Us</span>
+    <h1 style="font-family:'Newsreader',serif;font-size:42px;color:#FFFDF8;margin:16px 0 0;font-weight:600;max-width:720px;line-height:1.2;">Protecting Iraq's environment, clearing the remnants of war.</h1>
+  </div>
+</div>
+
+<section style="padding:72px 48px;">
+  <div style="max-width:820px;margin:0 auto;display:flex;flex-direction:column;gap:20px;font-family:'Public Sans',sans-serif;font-size:16px;line-height:1.75;color:#3A3830;">
+    <p style="margin:0;">Established in 2023, HALY is a Non-Governmental Organization dedicated to protecting the environment through initiatives and sustainable practices that preserve natural resources and promote ecological awareness. Protecting both the built and natural environment is a two-way task — we must protect nature from human activity, and protect communities from environmental hazards.</p>
+    <p style="margin:0;">We specialize in the removal of landmines, clearance of explosive remnants of war (ERW), and the disposal of unexploded ordnance (UXO) and improvised explosive devices (IEDs). Our operations comply with International and National Mine Action Standards (IMAS/NMAS) to ensure the highest levels of safety and efficiency. HALY has imported all necessary equipment and offers technical advisory services in mine action to help ensure compliance with professional standards — with zero incidents and zero accidents as our main objective.</p>
+  </div>
+</section>
+
+<section style="padding:0 48px 88px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:30px;color:#1E3A2E;font-weight:600;margin:0 0 36px;">Mission &amp; Organizational Goals</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;">
+      <sc-for list="{{goals}}" as="goal" hint-placeholder-count="8">
+        <div style="display:flex;gap:16px;padding:18px 0;border-bottom:1px solid #D9CEB8;">
+          <span style="font-family:'Newsreader',serif;font-size:18px;color:#B9552C;font-weight:600;min-width:26px;">{{goal.n}}</span>
+          <span style="font-family:'Public Sans',sans-serif;font-size:15px;line-height:1.6;color:#3A3830;">{{goal.text}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EAE1CC;padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:30px;color:#1E3A2E;font-weight:600;margin:0 0 36px;">How We Achieve Our Goals</h2>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+      <sc-for list="{{achievements}}" as="item" hint-placeholder-count="4">
+        <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:28px 22px;">
+          <p style="font-family:'Public Sans',sans-serif;font-size:14.5px;line-height:1.65;color:#3A3830;margin:0;">{{item}}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1.3fr;gap:56px;">
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 24px;">Country Manager</h2>
+      <p style="font-family:'Public Sans',sans-serif;font-size:14px;color:#5B5A52;margin:0 0 20px;line-height:1.6;">Elected for a four-year term, responsible for:</p>
+      <div style="display:flex;flex-direction:column;gap:12px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#3A3830;">
+        <sc-for list="{{cmResponsibilities}}" as="r" hint-placeholder-count="5">
+          <div style="display:flex;gap:10px;"><span style="color:#B9552C;">—</span><span>{{r}}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 24px;">Committees</h2>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+        <sc-for list="{{committees}}" as="c" hint-placeholder-count="4">
+          <div style="border:1px solid #D9CEB8;padding:20px;background:#FFFDF8;">
+            <div style="font-family:'Public Sans',sans-serif;font-weight:600;font-size:14.5px;color:#1E3A2E;margin-bottom:8px;">{{c.name}}</div>
+            <div style="font-family:'Public Sans',sans-serif;font-size:13px;color:#5B5A52;line-height:1.55;">{{c.desc}}</div>
+          </div>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#EAE1CC;padding:88px 48px;">
+  <div style="max-width:1000px;margin:0 auto;">
+    <h2 style="font-family:'Newsreader',serif;font-size:30px;color:#1E3A2E;font-weight:600;margin:0 0 48px;text-align:center;">Organizational Structure</h2>
+    <div style="display:flex;justify-content:center;">
+      <div style="background:#1E3A2E;color:#FFFDF8;padding:16px 30px;font-family:'Public Sans',sans-serif;font-weight:600;font-size:14.5px;">Operation Manager</div>
+    </div>
+    <div style="width:1px;height:28px;background:#B7AD92;margin:0 auto;"></div>
+    <div style="height:1px;background:#B7AD92;max-width:1000px;"></div>
+    <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:0;">
+      <sc-for list="{{departments}}" as="dept" hint-placeholder-count="5">
+        <div style="text-align:center;">
+          <div style="width:1px;height:20px;background:#B7AD92;margin:0 auto;"></div>
+          <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:16px 8px;font-family:'Public Sans',sans-serif;font-size:13px;color:#211F1A;font-weight:500;">{{dept}}</div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section style="padding:88px 48px;">
+  <div style="max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:56px;">
+    <div>
+      <h2 style="font-family:'Newsreader',serif;font-size:26px;color:#1E3A2E;font-weight:600;margin:0 0 20px;">Who Can Join</h2>
+      <div style="display:flex;flex-direction:column;gap:11px;font-family:'Public Sans',sans-serif;font-size:14.5px;color:#3A3830;">
+        <sc-for list="{{candidateTerms}}" as="t" hint-placeholder-count="5">
+          <div style="display:flex;gap:10px;"><span style="color:#B9552C;">—</span><span>{{t}}</span></div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="background:#FFFDF8;border:1px solid #D9CEB8;padding:36px;">
+      <h2 style="font-family:'Newsreader',serif;font-size:22px;color:#1E3A2E;font-weight:600;margin:0 0 14px;">Registration &amp; Accreditation</h2>
+      <p style="font-family:'Public Sans',sans-serif;font-size:14.5px;line-height:1.7;color:#5B5A52;margin:0;">HALY Org. is registered in the Republic of Iraq and accredited by the Directorate of Mine Action (DMA) in Baghdad to conduct mine action activities, with registration and accreditation documents on file.</p>
+    </div>
+  </div>
+</section>
+
+<dc-import name="SiteFooter" hint-size="100%,320"></dc-import>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  renderVals() {
+    const goalTexts = [
+      'Explore and implement eco-friendly solutions to combat pollution.',
+      'Take action on climate issues, focusing on combating climate change.',
+      'Sustain environmental elements such as green vegetation cover.',
+      'Prioritize environmental safety in schools, public spaces, and workplaces.',
+      'Promote sustainable development by addressing hunger, education, and healthcare.',
+      'Initiate projects that promote environmental sustainability within Iraq.',
+      'Provide medical, psychological, economic, and legal support to survivors of mines, projectiles, and explosives.',
+      'Contribute to the detection, identification, and removal of mines.',
+    ];
+    return {
+      goals: goalTexts.map((text, i) => ({ n: String(i + 1).padStart(2, '0'), text })),
+      achievements: [
+        'Provide medical evacuation and support to survivors, including material assistance and treatment locally and internationally, with ongoing documentation.',
+        'Educate students in schools and raise awareness among youth in public spaces and workplaces, with equal opportunities for both genders.',
+        'Promote sustainable practices by encouraging eco-friendly policies, waste reduction, and renewable energy initiatives.',
+        'Enhance environmental restoration through reforestation, land rehabilitation, and water conservation projects.',
+      ],
+      cmResponsibilities: [
+        'Presides over meetings and calls for urgent meetings.',
+        'Represents the organization to governmental and non-governmental institutions.',
+        "Oversees the organization's projects and the work of its committees.",
+        'Signs correspondences and deeds.',
+        "Creates a bank account for the organization.",
+      ],
+      committees: [
+        { name: 'Finance', desc: 'Organizes financial records and submits them to the Country Manager for approval.' },
+        { name: 'Administrative', desc: 'Manages incoming and outgoing documentation, affiliation and printing requests.' },
+        { name: 'Cultural', desc: 'Organizes courses, festivals, conferences, and cultural presentations.' },
+        { name: 'Relations & Media', desc: 'Manages relations with civil society organizations and issues publications.' },
+      ],
+      departments: ['Project Management', 'Direct Manager', 'QA/QC Department', 'Administration Department', 'Finance Department'],
+      candidateTerms: [
+        'Must be Iraqi or residing in Iraq.',
+        'Must be above eighteen years old and fully eligible.',
+        "Must accept and sign to follow the organization's internal regulations.",
+        'Must demonstrate good conduct.',
+        'Must not be convicted of a misdemeanor involving moral turpitude or a non-political felony.',
+      ],
+    };
+  }
+}
+</script>
+</body>
+</html>
